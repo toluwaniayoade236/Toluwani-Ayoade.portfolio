@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toluwani Ayoade — B2B Content Strategist</title>
+<meta name="description" content="B2B Content Strategist helping SaaS and fintech companies build authority through strategic content, positioning, and go-to-market narratives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,200;1,9..144,300;1,9..144,400&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090D;
+  --bg2:#0D1117;
+  --card:#111620;
+  --accent:#00D4A0;
+  --accent-glow:rgba(0,212,160,0.18);
+  --accent-subtle:rgba(0,212,160,0.08);
+  --accent-border:rgba(0,212,160,0.22);
+  --text:#EDE9E3;
+  --text2:#8B8F9B;
+  --text3:#404659;
+  --border:rgba(255,255,255,0.055);
+  --border-h:rgba(0,212,160,0.28);
+  --fd:'Fraunces',Georgia,serif;
+  --fb:'Sora',system-ui,sans-serif;
+  --nav-h:72px;
+  --sp:120px;
+  --mw:1180px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.7;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+#cur{width:9px;height:9px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cur-f{width:30px;height:30px;border:1px solid rgba(0,212,160,.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .18s,height .18s}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:200;display:flex;align-items:center;padding:0 56px;transition:background .35s,border-bottom .35s}
+nav.up{background:rgba(7,9,13,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fd);font-size:20px;color:var(--text);text-decoration:none;font-weight:600;letter-spacing:-.5px;flex:1}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:38px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;letter-spacing:.015em;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent)!important;color:var(--bg)!important;padding:9px 22px!important;border-radius:6px!important;font-weight:600!important}
+
+/* Layout */
+.c{max-width:var(--mw);margin:0 auto;padding:0 56px}
+section{padding:var(--sp) 0}
+
+/* Section labels */
+.lbl{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lbl::after{content:'';display:inline-block;width:32px;height:1px;background:var(--accent);opacity:.5}
+.h2{font-family:var(--fd);font-size:clamp(36px,4.5vw,60px);font-weight:300;letter-spacing:-1.5px;line-height:1.08;color:var(--text);margin-bottom:18px}
+.h2 em{font-style:italic;color:var(--accent)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:var(--nav-h)}
+#hcanvas{position:absolute;inset:0;z-index:0}
+.grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.035'/%3E%3C/svg%3E");background-size:180px;opacity:.5;pointer-events:none;z-index:1}
+.hcont{position:relative;z-index:2;max-width:var(--mw);margin:0 auto;padding:0 56px;width:100%}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:36px;display:flex;align-items:center;gap:12px;opacity:0;animation:fup .9s ease .25s forwards}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--accent)}
+.hh1{font-family:var(--fd);font-size:clamp(56px,7.5vw,104px);font-weight:200;line-height:.97;letter-spacing:-3px;margin-bottom:20px;opacity:0;animation:fup .9s ease .45s forwards}
+.hh1 em{font-style:italic;color:var(--accent)}
+.hh2{font-family:var(--fd);font-size:clamp(40px,5vw,76px);font-weight:200;letter-spacing:-2.5px;line-height:.97;color:var(--text2);margin-bottom:44px;opacity:0;animation:fup .9s ease .55s forwards}
+.hbio{max-width:560px;font-size:17px;color:var(--text2);line-height:1.78;margin-bottom:52px;opacity:0;animation:fup .9s ease .75s forwards}
+.hacts{display:flex;align-items:center;gap:20px;opacity:0;animation:fup .9s ease .95s forwards}
+.btn{background:var(--accent);color:var(--bg);padding:16px 36px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px var(--accent-glow)}
+.btn-g{background:transparent;color:var(--text);border:1px solid var(--border);transition:border-color .2s,color .2s}
+.btn-g:hover{border-color:var(--border-h);color:var(--accent);transform:translateY(-3px);box-shadow:none}
+.scroll-hint{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fin 1s ease 1.6s forwards}
+.scroll-hint span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--accent),transparent);animation:spulse 2.2s ease-in-out infinite}
+@keyframes spulse{0%,100%{opacity:.25;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* Typing bar */
+.type-bar{display:inline-block;width:3px;height:.85em;background:var(--accent);margin-left:4px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.atext p{font-size:16px;color:var(--text2);line-height:1.85;margin-bottom:18px}
+.atext p strong{color:var(--text);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.pill{background:var(--accent-subtle);border:1px solid var(--accent-border);color:var(--accent);padding:5px 16px;border-radius:100px;font-size:13px;font-weight:500}
+.stats{display:flex;flex-direction:column;gap:24px}
+.stat{border-left:2px solid var(--accent);padding:18px 28px;background:var(--card);border-radius:0 10px 10px 0;transition:transform .3s}
+.stat:hover{transform:translateX(6px)}
+.stat-n{font-family:var(--fd);font-size:44px;font-weight:200;color:var(--text);letter-spacing:-1.5px;line-height:1;margin-bottom:6px}
+.stat-l{font-size:14px;color:var(--text2);line-height:1.5}
+
+/* ── SERVICES ── */
+.svc-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden}.sgrid .scard:last-child:nth-child(3n+1){grid-column:span 3}.sgrid .scard:nth-last-child(1):nth-child(3n+2){grid-column:span 2}
+.scard{background:var(--card);padding:40px 36px;position:relative;overflow:hidden;transition:background .3s}
+.scard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent-glow),transparent 60%);opacity:0;transition:opacity .4s}
+.scard:hover{background:var(--bg2)}
+.scard:hover::after{opacity:1}
+.scard:hover .si{color:var(--accent)}
+.si{font-size:26px;margin-bottom:22px;display:block;color:var(--text3);transition:color .3s}
+.st{font-size:17px;font-weight:600;color:var(--text);margin-bottom:12px;position:relative;z-index:1}
+.sd{font-size:14px;color:var(--text2);line-height:1.72;position:relative;z-index:1}
+
+/* ── PORTFOLIO ── */
+#portfolio{background:var(--bg2)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .35s,box-shadow .35s}
+.pcard:hover{border-color:var(--border-h);transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.pchead{padding:40px 40px 32px;border-bottom:1px solid var(--border)}
+.ptag{display:inline-flex;align-items:center;background:var(--accent-subtle);border:1px solid var(--accent-border);color:var(--accent);padding:4px 13px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:20px}
+.pname{font-family:var(--fd);font-size:30px;font-weight:300;color:var(--text);margin-bottom:14px;line-height:1.15}
+.phook{font-size:15px;color:var(--text2);line-height:1.65;font-style:italic}
+.pcbody{padding:32px 40px 40px}
+.psl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;margin-top:22px}
+.psl:first-child{margin-top:0}
+.pchal{font-size:14px;color:var(--text2);line-height:1.72;margin-bottom:4px}
+.pdels{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:32px}
+.pdels li{font-size:14px;color:var(--text2);display:flex;align-items:flex-start;gap:10px}
+.pdels li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px}
+.pcta{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:gap .2s}
+.pcta:hover{gap:12px}
+
+/* ── INSIGHTS ── */
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:58px}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px 30px;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.icard:hover{border-color:var(--border-h);transform:translateY(-5px)}
+.itag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.ititle{font-family:var(--fd);font-size:22px;font-weight:300;color:var(--text);line-height:1.3;margin-bottom:16px}
+.iex{font-size:14px;color:var(--text2);line-height:1.72;flex:1;margin-bottom:26px}
+.ilink{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.ilink:hover{gap:10px}
+
+/* ── TESTIMONIAL ── */
+#testimonial{background:var(--bg)}
+.tcont{max-width:820px;margin:0 auto;text-align:center}
+.qm{font-family:var(--fd);font-size:110px;line-height:.55;color:var(--accent);opacity:.25;display:block;margin-bottom:28px}
+.qt{font-family:var(--fd);font-size:clamp(22px,2.8vw,34px);font-weight:200;font-style:italic;color:var(--text);line-height:1.52;margin-bottom:44px}
+.qauth{display:flex;align-items:center;justify-content:center;gap:18px}
+.qav{width:50px;height:50px;border-radius:50%;background:var(--accent-subtle);border:1.5px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:20px;color:var(--accent);font-style:italic}
+.qainfo{text-align:left}
+.qaname{font-size:16px;font-weight:600;color:var(--text);margin-bottom:3px}
+.qarole{font-size:13px;color:var(--text2)}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg2)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.ctext p{font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:36px}
+.clinks{display:flex;flex-direction:column;gap:14px}
+.clink{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 26px;text-decoration:none;color:var(--text);transition:border-color .3s,transform .2s}
+.clink:hover{border-color:var(--border-h);transform:translateX(5px)}
+.cion{width:44px;height:44px;border-radius:10px;background:var(--accent-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cion svg{width:20px;height:20px;fill:var(--accent)}
+.clbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.cval{font-size:14px;color:var(--text)}
+.avail{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:52px 44px;text-align:center}
+.adot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:8px;animation:apulse 2.2s ease-in-out infinite}
+@keyframes apulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,160,.4)}50%{box-shadow:0 0 0 8px rgba(0,212,160,0)}}
+.astat{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.ah{font-family:var(--fd);font-size:34px;font-weight:200;color:var(--text);line-height:1.25;margin-bottom:16px}
+.adesc{font-size:14px;color:var(--text2);line-height:1.72;margin-bottom:34px}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:30px 0}
+.fi{display:flex;align-items:center;justify-content:space-between}
+.fcopy{font-size:13px;color:var(--text3)}
+.flinks{display:flex;gap:26px}
+.flinks a{font-size:13px;color:var(--text3);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--accent)}
+
+/* ── ANIMATIONS ── */
+@keyframes fup{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  :root{--sp:80px}
+  nav,.hcont,.c{padding-left:28px;padding-right:28px}
+  .nav-links{display:none}
+  .ag,.pgrid,.cg{grid-template-columns:1fr!important;gap:48px}.photo-badge{left:0!important}
+  .sgrid{grid-template-columns:1fr}
+  .igrid{grid-template-columns:1fr}
+  .ph,.svc-hd{flex-direction:column;align-items:flex-start;gap:12px}
+  .hh1{letter-spacing:-2px}
+  .hh2{letter-spacing:-1.5px}
+  #cur,#cur-f{display:none}
+  body{cursor:default}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-f"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a onclick="window.scrollTo({top:0,behavior:'smooth'})" class="nav-logo" style="cursor:pointer">Toluwani<span>.</span></a>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">About</a></li>
+    <li><a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Services</a></li>
+    <li><a onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Work</a></li>
+    <li><a onclick="document.getElementById('insights').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Insights</a></li>
+    <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="nav-cta" style="cursor:pointer">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hcanvas"></canvas>
+  <div class="grain"></div>
+  <div class="hcont">
+    <p class="eyebrow">B2B Content Strategist &amp; AI Marketing Strategist</p>
+    <h1 class="hh1">Content &amp; AI that<br><em>builds markets.</em></h1>
+    <p class="hh2">Not just traffic<span class="type-bar"></span></p>
+    <p class="hbio">I help SaaS and fintech companies find their narrative, build authority, and get discovered — through strategic content and AI-integrated marketing that converts, not content that just fills a calendar.</p>
+    <div class="hacts">
+      <a onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})" class="btn" style="cursor:pointer">See My Work →</a>
+      <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="btn btn-g" style="cursor:pointer">My Approach</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="c">
+  <div class="ag">
+        <div class="photo-badge">
+          <div class="photo-badge-dot"></div>
+          <div>
+            <div class="photo-badge-text">AI Marketing Strategist</div>
+            <div class="photo-badge-sub">Helping brands get AI-discovered</div>
+          </div>
+        </div>
+        <div class="photo-tag">B2B · AI</div>
+      </div>
+    </div>
+    <div class="atext rv">
+      <div class="lbl">About Me</div>
+      <h2 class="h2">Strategy first.<br><em>Always.</em></h2>
+      <p>I'm <strong>Toluwani Ayoade</strong>, a B2B content strategist working with SaaS and fintech companies that are scaling fast — but struggling to make their content work as hard as their product does.</p>
+      <p>Most content programs fail not because companies don't create enough — it's because they haven't answered the harder questions: <strong>who exactly are we talking to, what do they need to believe, and what narrative closes the gap?</strong></p>
+      <p>I sit at the intersection of positioning, messaging, and execution. I don't hand you a content calendar — I build the strategic foundation that makes everything downstream actually land.</p>
+      <p>My thesis is simple: <strong>AI handles research and execution. Humans own strategy, story, and narrative.</strong> I use both, deliberately — and I help brands show up where AI is increasingly sending buyers. <strong>Getting found on AI discovery isn't an accident. It's a strategy.</strong></p>
+      <div class="pills">
+        <span class="pill">Content Strategy</span>
+        <span class="pill">Positioning</span>
+        <span class="pill">B2B SaaS</span>
+        <span class="pill">Fintech</span>
+        <span class="pill">GTM Content</span>
+        <span class="pill">Thought Leadership</span>
+        <span class="pill">AI-Integrated Marketing</span>
+        <span class="pill">AI Discovery</span>
+      </div>
+    </div>
+    <div class="stats rv d2">
+      <div class="stat">
+        <div class="stat-n">B2B</div>
+        <div class="stat-l">100% focused — SaaS, fintech, and data companies only. No generic strategy, no one-size-fits-all approaches</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">0</div>
+        <div class="stat-l">Vanity metrics. Every strategy I build is tied to a real business outcome — pipeline, authority, or market position</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">2×</div>
+        <div class="stat-l">The thinking you get: strategic foundation plus execution-ready content — not one without the other</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="c">
+  <div class="svc-hd rv">
+    <div>
+      <div class="lbl">What I Do</div>
+      <h2 class="h2">Everything you need<br><em>to build authority.</em></h2>
+    </div>
+    <p style="max-width:300px;font-size:15px;color:var(--text2);line-height:1.7;text-align:right">Six disciplines. One goal: content that earns trust and drives decisions.</p>
+  </div>
+  <div class="sgrid rv d2">
+    <div class="scard">
+      <span class="si">◈</span>
+      <h3 class="st">Content Strategy & Positioning</h3>
+      <p class="sd">Full content strategy built around your ICP, buyer journey, and competitive gaps. No generic frameworks — everything anchored in your market reality.</p>
+    </div>
+    <div class="scard">
+      <span class="si">◉</span>
+      <h3 class="st">Messaging & Narrative Development</h3>
+      <p class="sd">Sharp, differentiated messaging that speaks to decision-makers — not just practitioners. From core positioning to page-level copy direction.</p>
+    </div>
+    <div class="scard">
+      <span class="si">◍</span>
+      <h3 class="st">Go-to-Market Content</h3>
+      <p class="sd">Content that supports launches and drives pipeline — launch narratives, sales enablement, landing page copy, and email sequences built to convert.</p>
+    </div>
+    <div class="scard">
+      <span class="si">◎</span>
+      <h3 class="st">Founder Thought Leadership</h3>
+      <p class="sd">LinkedIn and long-form content that builds your personal brand as a founder — strategic, opinionated, and grounded in what you actually know.</p>
+    </div>
+    <div class="scard">
+      <span class="si">◐</span>
+      <h3 class="st">Customer Case Studies</h3>
+      <p class="sd">Proof that persuades. I turn customer stories into strategic sales assets that build trust, handle objections, and accelerate buying decisions.</p>
+    </div>
+    <div class="scard">
+      <span class="si">◑</span>
+      <h3 class="st">Content Audits</h3>
+      <p class="sd">Diagnose before you prescribe. I audit existing content for gaps, intent misalignment, and missed opportunities — then give you a clear roadmap forward.</p>
+    </div>
+    <div class="scard">
+      <span class="si">✦</span>
+      <h3 class="st">AI-Integrated Marketing</h3>
+      <p class="sd">Helping brands show up on AI discovery platforms and search. I build content strategies that get you found by the tools your buyers are already using to find solutions.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="c">
+  <div class="ph rv">
+    <div>
+      <div class="lbl">Selected Work</div>
+      <h2 class="h2">From brief to<br><em>full strategy.</em></h2>
+    </div>
+    <p style="max-width:300px;font-size:15px;color:var(--text2);line-height:1.7;text-align:right">Two deep-dive content strategy projects across analytics and AI SaaS verticals.</p>
+  </div>
+  <div class="pgrid">
+
+    <!-- Verisk -->
+    <div class="pcard rv">
+      <div class="pchead">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="ptag">Analytics · Insurance Segment</div><div class="ptag" style="background:rgba(255,180,0,.08);border-color:rgba(255,180,0,.25);color:#FFB400">Concept Project</div></div>
+        <h3 class="pname">Verisk Analytics</h3>
+        <p class="phook">"Verisk speaks fluently to actuaries — but goes quiet on the decision-makers writing the cheques."</p>
+      </div>
+      <div class="pcbody">
+        <p class="psl">The Challenge</p>
+        <p class="pchal">Verisk's insurance content skewed heavily technical — rich with data but thin on executive-level narrative. The real buyers (C-suite, underwriting leadership) needed confidence, not complexity. The content wasn't closing that gap.</p>
+        <p class="psl">What I Delivered</p>
+        <ul class="pdels">
+          <li>ICP & psychographic profiling across P&C, Life & Health, and Reinsurance sub-segments</li>
+          <li>Four-pillar content framework mapped to the full B2B insurance buyer journey</li>
+          <li>Competitor content audit and strategic gap identification</li>
+          <li>Full editorial calendar mapped to pillars, audience segments, and formats</li>
+        </ul>
+        <a href="mailto:toluwaniayoade236@gmail.com" class="pcta">Request Full Case Study →</a>
+      </div>
+    </div>
+
+    <!-- CloudSync -->
+    <div class="pcard rv d2">
+      <div class="pchead">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="ptag">AI SaaS · Series A</div><div class="ptag" style="background:rgba(255,180,0,.08);border-color:rgba(255,180,0,.25);color:#FFB400">Concept Project</div></div>
+        <h3 class="pname">CloudSync Solutions</h3>
+        <p class="phook">"50+ blog posts. Almost nothing to show for it — no traffic, no leads, no differentiation."</p>
+      </div>
+      <div class="pcbody">
+        <p class="psl">The Challenge</p>
+        <p class="pchal">An AI-native project management platform for B2B agencies — with strong product differentiation that their content completely failed to communicate. Content existed; strategy didn't.</p>
+        <p class="psl">What I Delivered</p>
+        <ul class="pdels">
+          <li>Full content audit diagnosing systemic keyword, intent, and headline failures</li>
+          <li>Competitor analysis of Monday.com and Asana — identifying the gap CloudSync owns</li>
+          <li>Three buyer personas with full psychographic profiling</li>
+          <li>Six-pillar content strategy + 3-month editorial calendar</li>
+          <li>Lead magnet concept + complete landing page copy</li>
+        </ul>
+        <a href="mailto:toluwaniayoade236@gmail.com" class="pcta">Request Full Case Study →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+<div class="c">
+  <div class="rv">
+    <div class="lbl">Insights</div>
+    <h2 class="h2">How I think<br><em>about content.</em></h2>
+  </div>
+  <div class="igrid">
+    <div class="icard rv">
+      <p class="itag">AI &amp; Marketing</p>
+      <h3 class="ititle">Integrating AI into Marketing Without Replacing Humans</h3>
+      <p class="iex">AI tools can research faster, generate drafts, and scale output — but they can't decide what story to tell, who to tell it to, or why it matters. That's still a human job. Here's how I use AI to move faster without letting it flatten strategy into noise.</p>
+      <a href="https://www.linkedin.com/in/toluwani-ayoade-93504820b" target="_blank" class="ilink">Read on LinkedIn →</a>
+    </div>
+    <div class="icard rv d2">
+      <p class="itag">B2B Content</p>
+      <h3 class="ititle">Why B2B Content Fails (And It's Not the Writer's Fault)</h3>
+      <p class="iex">Most B2B content fails before it's written. The brief is vague, the audience is undefined, and the goal is "just get something out." Great writing can't save a strategy that was never built. The fix starts upstream — with clarity on who you're talking to and what you need them to believe.</p>
+      <a href="https://www.linkedin.com/in/toluwani-ayoade-93504820b" target="_blank" class="ilink">Read on LinkedIn →</a>
+    </div>
+    <div class="icard rv d3">
+      <p class="itag">Positioning &amp; Messaging</p>
+      <h3 class="ititle">Why B2B and SaaS Startups Fail Because of Weak Positioning</h3>
+      <p class="iex">You don't lose to competitors because their product is better. You lose because their story is clearer. Weak positioning and inconsistent messaging create friction at every stage — from first impression to close. Here's what that costs you, and how to fix it before it's too late.</p>
+      <a href="https://www.linkedin.com/in/toluwani-ayoade-93504820b" target="_blank" class="ilink">Read on LinkedIn →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+<div class="c">
+  <div class="tcont rv">
+    <span class="qm">"</span>
+    <p class="qt">Toluwani didn't just give us a content plan — she diagnosed exactly where our messaging was breaking down and built a framework that finally made our content feel intentional. The strategic clarity alone was worth the engagement.</p>
+    <div class="qauth">
+      <div class="qav">S</div>
+      <div class="qainfo">
+        <div class="qaname">Sarah M.</div>
+        <div class="qarole">Head of Marketing, B2B SaaS · <em style="opacity:.6">[Placeholder — replace with your client]</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="c">
+  <div class="cg">
+    <div class="ctext rv">
+      <div class="lbl">Let's Work Together</div>
+      <h2 class="h2">Ready to build<br><em>something real?</em></h2>
+      <p>If you're a SaaS or fintech company that's serious about making content a revenue lever — not just a checkbox — let's talk. I work with a small number of clients at a time to make sure the thinking is deep and the work is sharp.</p>
+      <div class="clinks">
+        <a href="mailto:toluwaniayoade236@gmail.com" class="clink">
+          <div class="cion">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="clbl">Email</div>
+            <div class="cval">toluwaniayoade236@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/toluwani-ayoade-93504820b" target="_blank" class="clink">
+          <div class="cion">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <div class="clbl">LinkedIn</div>
+            <div class="cval">Toluwani Ayoade</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="avail rv d2">
+      <div class="astat"><span class="adot"></span>Available for New Projects</div>
+      <h3 class="ah">Let's find your narrative.</h3>
+      <p class="adesc">Send me a message and we'll talk through what you're building, where your content is breaking down, and what a sharp strategy could unlock for you.</p>
+      <a href="mailto:toluwaniayoade236@gmail.com" class="btn" style="width:100%;justify-content:center">Start the Conversation →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="c">
+  <div class="fi">
+    <p class="fcopy">© 2026 Toluwani Ayoade · B2B Content Strategist</p>
+    <div class="flinks">
+      <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">About</a>
+      <a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Services</a>
+      <a onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Work</a>
+      <a onclick="document.getElementById('insights').scrollIntoView({behavior:'smooth'})" style="cursor:pointer">Insights</a>
+      <a href="mailto:toluwaniayoade236@gmail.com">Contact</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+// ── Custom Cursor ──
+const cur = document.getElementById('cur');
+const curf = document.getElementById('cur-f');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function anim(){
+  fx+=(mx-fx)*.1; fy+=(my-fy)*.1;
+  curf.style.left=fx+'px'; curf.style.top=fy+'px';
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';curf.style.width='46px';curf.style.height='46px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curf.style.width='30px';curf.style.height='30px'});
+});
+
+// ── Nav scroll ──
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('up',scrollY>40));
+
+// ── Scroll reveals ──
+const rv=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+rv.forEach(el=>obs.observe(el));
+
+// ── Hero canvas: drifting gradient orbs ──
+const cvs=document.getElementById('hcanvas');
+const ctx=cvs.getContext('2d');
+function resize(){cvs.width=innerWidth;cvs.height=innerHeight}
+resize(); window.addEventListener('resize',resize);
+
+const orbs=[
+  {bx:.18,by:.32,r:420,c:'rgba(0,212,160,.13)',s:.0007,a:0,ax:.12,ay:.09},
+  {bx:.78,by:.68,r:320,c:'rgba(0,160,120,.09)',s:.0011,a:Math.PI,ax:.15,ay:.1},
+  {bx:.50,by:.08,r:260,c:'rgba(0,212,160,.07)',s:.0009,a:Math.PI/2,ax:.08,ay:.14},
+  {bx:.85,by:.25,r:200,c:'rgba(0,100,80,.06)',s:.0013,a:Math.PI*1.3,ax:.1,ay:.08},
+];
+
+function drawOrbs(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  orbs.forEach(o=>{
+    o.a+=o.s;
+    const cx=(o.bx+Math.sin(o.a)*o.ax)*cvs.width;
+    const cy=(o.by+Math.cos(o.a*.7)*o.ay)*cvs.height;
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,o.r);
+    g.addColorStop(0,o.c);
+    g.addColorStop(1,'transparent');
+    ctx.beginPath();
+    ctx.arc(cx,cy,o.r,0,Math.PI*2);
+    ctx.fillStyle=g;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawOrbs);
+}
+requestAnimationFrame(drawOrbs);
+
+// ── Typing effect (hero sub) ──
+const phrases=[
+  'Not just traffic.',
+  'Not just blog posts.',
+  'Not just impressions.',
+  'Not just content.',
+];
+const el=document.querySelector('.hh2');
+let pi=0,ci=0,deleting=false,wait=0;
+function type(){
+  const phrase=phrases[pi];
+  if(wait-->0){setTimeout(type,80);return}
+  if(!deleting){
+    el.textContent=phrase.slice(0,ci+1);
+    ci++;
+    if(ci===phrase.length){deleting=true;wait=38}
+    setTimeout(type,deleting?42:70);
+  } else {
+    el.textContent=phrase.slice(0,ci-1);
+    ci--;
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;wait=8}
+    setTimeout(type,42);
+  }
+}
+// Start after hero animation
+setTimeout(type, 1800);
+
+// ── Smooth active nav highlight ──
+const sections=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur2='';
+  sections.forEach(s=>{if(scrollY>=s.offsetTop-120)cur2=s.id});
+  links.forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+cur2 ? 'var(--text)' : '';
+  });
+},{passive:true});
+
+// ── Stats counter animation ──
+function animateCount(el,target,suffix,duration=1200){
+  const start=performance.now();
+  const update=t=>{
+    const p=Math.min((t-start)/duration,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(eased*target)+suffix;
+    if(p<1)requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+// ── Service cards stagger on scroll ──
+const scards=document.querySelectorAll('.scard');
+const so=new IntersectionObserver(en=>{
+  en.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.style.opacity='1',i*80);
+    }
+  });
+},{threshold:.05});
+scards.forEach(c=>{c.style.opacity='0';c.style.transition='opacity .5s ease';so.observe(c)});
+</script>
+</body>
+</html>
